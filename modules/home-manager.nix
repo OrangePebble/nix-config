@@ -31,6 +31,7 @@ in
       username = vars.username;
       inherit homeDirectory;
       stateVersion = config.system.stateVersion;
+      enableNixpkgsReleaseCheck = false;
     };
 
     # Nicely reload system units when changing configs.
