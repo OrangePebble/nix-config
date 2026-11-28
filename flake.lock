@@ -1,56 +1,5 @@
 {
   "nodes": {
-    "beets-maptag": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1768063060,
-        "narHash": "sha256-5l4Cefm8LVlH4UmQ8hPWTTsudpaRzd27Q/CEELpVDus=",
-        "owner": "p-laranjinha",
-        "repo": "beets-maptag",
-        "rev": "beae0aaaacf8cd0cbc5b9bb336dff888743c283f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "p-laranjinha",
-        "ref": "master",
-        "repo": "beets-maptag",
-        "type": "github"
-      }
-    },
-    "beets-xtractor": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1716753433,
-        "narHash": "sha256-it4qQ2OS4qBEaGLJK8FVGpjlvg0MQICazV7TAM8lH9s=",
-        "owner": "adamjakab",
-        "repo": "BeetsPluginXtractor",
-        "rev": "c43418d7838c3a8e484de79c306c8bce9e63585d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adamjakab",
-        "ref": "v0.4.2",
-        "repo": "BeetsPluginXtractor",
-        "type": "github"
-      }
-    },
-    "beets-yearfixer": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1716754124,
-        "narHash": "sha256-TDRkCihp+hB33e9LCBpUye+KobpTPrDMutMa4zHJQ68=",
-        "owner": "adamjakab",
-        "repo": "BeetsPluginYearFixer",
-        "rev": "65d334dc78f16d52e01582ecdff7787c56ad648b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adamjakab",
-        "ref": "v0.0.5",
-        "repo": "BeetsPluginYearFixer",
-        "type": "github"
-      }
-    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -224,19 +173,6 @@
         "owner": "AvengeMedia",
         "repo": "dms-plugin-registry",
         "type": "github"
-      }
-    },
-    "essentia-models": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1567609442,
-        "narHash": "sha256-xLx0LUwpTlTzKgbfemBDgSKQgtESzk1zooQuBAkN+oY=",
-        "type": "tarball",
-        "url": "https://essentia.upf.edu/svm_models/essentia-extractor-svm_models-v2.1_beta5.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://essentia.upf.edu/svm_models/essentia-extractor-svm_models-v2.1_beta5.tar.gz"
       }
     },
     "flake-compat": {
@@ -542,22 +478,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-stable": {
-      "locked": {
-        "lastModified": 1782847189,
-        "narHash": "sha256-twXPFqFsrrY5r28Zh7Homgcp2gUMBgQ6WDS98Q/3xFI=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "b6018f87da91d19d0ab4cf979885689b469cdd41",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-25.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-x86_64-darwin": {
       "locked": {
         "lastModified": 1789155820,
@@ -677,15 +597,11 @@
     },
     "root": {
       "inputs": {
-        "beets-maptag": "beets-maptag",
-        "beets-xtractor": "beets-xtractor",
-        "beets-yearfixer": "beets-yearfixer",
         "direnv-instant": "direnv-instant",
         "dms": "dms",
         "dms-amd-gpu-monitor": "dms-amd-gpu-monitor",
         "dms-focusedapp-widget-remake": "dms-focusedapp-widget-remake",
         "dms-plugin-registry": "dms-plugin-registry",
-        "essentia-models": "essentia-models",
         "freecad-curves-wb": "freecad-curves-wb",
         "freecad-history-workbench": "freecad-history-workbench",
         "freecad-open-theme": "freecad-open-theme",
@@ -695,7 +611,6 @@
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database_2",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-stable": "nixpkgs-stable",
         "nur": "nur",
         "orca-slicer-flatpak": "orca-slicer-flatpak",
         "pi": "pi",

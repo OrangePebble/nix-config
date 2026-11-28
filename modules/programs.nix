@@ -89,6 +89,7 @@
     easyeffects
     exfatprogs # Required to format drives with exFAT
     ferdium
+    ffmpeg
     firefox
     gimp-with-plugins
     gnome-logs # App to see system logs.
@@ -98,16 +99,21 @@
     kdePackages.partitionmanager
     keepassxc
     libreoffice-qt-stable
+    lrcget # Mass download LRC lyrics for tracks.
     mission-center # Task manager like the one on windows. Looks nice.
     obs-studio
     obsidian
     p7zip
+    picard # GUI music tagger.
     qbittorrent
     qdirstat # Disk usage analyzer with the tree/block view. Alternative to WinDirStat and KDirStat.
+    rsgain # Dependency for Picard's ReplayGain 2.0 plugin.
     speedcrunch
     stirling-pdf-desktop # PDF editor. `pdf4qt` is a good alternative.
+    streamrip # TUI music downloader from multiple sources.
     supersonic # Subsonic/Navidrome client.
     unrar
+    yt-dlp # YouTube and other sources downloader.
 
     # Run unpatched binaries. Good for running "short-term" binaries where you
     #  don't want to add the required libraries to nix-ld.
@@ -149,6 +155,7 @@
       packages = [
         "io.github.phastmike.tags" # App to read files and add highlight lines based on tags.
         "me.iepure.devtoolbox"
+        "org.nickvision.tubeconverter" # yt-dlp GUI frontend.
         "re.sonny.OhMySVG" # App to make SVGs smaller.
 
         # Installing this as a flatpak so I can just use it casually without going through Nix.

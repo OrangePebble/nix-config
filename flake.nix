@@ -4,7 +4,6 @@
   inputs = {
     self.submodules = true;
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
 
     # Nix User Repository
     nur = {
@@ -84,23 +83,6 @@
       flake = false;
     };
 
-    beets-xtractor = {
-      url = "github:adamjakab/BeetsPluginXtractor/v0.4.2";
-      flake = false;
-    };
-    beets-yearfixer = {
-      url = "github:adamjakab/BeetsPluginYearFixer/v0.0.5";
-      flake = false;
-    };
-    beets-maptag = {
-      url = "github:p-laranjinha/beets-maptag/master";
-      flake = false;
-    };
-    essentia-models = {
-      url = "https://essentia.upf.edu/svm_models/essentia-extractor-svm_models-v2.1_beta5.tar.gz";
-      flake = false;
-    };
-
     freecad-open-theme = {
       url = "github:obelisk79/OpenTheme/main";
       flake = false;
@@ -137,13 +119,6 @@
       vars = import ./lib/vars inputs;
       system = "x86_64-linux";
       lib = (nixpkgs.lib.extend (_: _: home-manager.lib)).extend (import ./lib/lib);
-
-      pkgs-stable = import inputs.nixpkgs-stable {
-        inherit system;
-        config.allowUnfree = true;
-        allowUnfreePredicate = _: true;
-        overlays = [ (import ./overlays/beets.nix inputs) ];
-      };
     in
     {
       inherit lib;
@@ -156,7 +131,6 @@
         specialArgs = {
           inherit inputs;
           inherit vars;
-          inherit pkgs-stable;
         };
       };
     };
