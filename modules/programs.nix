@@ -2,7 +2,6 @@
   pkgs,
   inputs,
   lib,
-  vars,
   config,
   ...
 }:
@@ -115,9 +114,36 @@
     unrar
     yt-dlp # YouTube and other sources downloader.
 
+    (bottles.override { removeWarningPopup = true; })
+
     # Run unpatched binaries. Good for running "short-term" binaries where you
     #  don't want to add the required libraries to nix-ld.
     inputs.nix-alien.packages.${pkgs.stdenv.hostPlatform.system}.nix-alien
+
+    (
+      let
+        appImage = fetchurl {
+          url = "https://update.tasks.org/tasks-org-linux-x86_64.AppImage";
+          sha256 = "1kc03gyj3px2np8d82r70ayj3p8m06qbqvgq1b5z9vsmdlfd5gj3";
+        };
+        executable = runCommand "tasks-org-appimage" { } ''
+          mkdir -p "$out/bin"
+          install -m755 ${appImage} "$out/bin/tasks-org.AppImage"
+        '';
+        icon = fetchurl {
+          url = "https://raw.githubusercontent.com/tasks/tasks/refs/heads/main/graphics/icon.svg";
+          sha256 = "0ly0jli2v0ddn5im8qr2jb4cl5s5rlibcc9n5fhyqx7cmc78xa3g";
+        };
+      in
+      makeDesktopItem {
+        name = "tasks-org";
+        desktopName = "Tasks.org";
+        exec = "${executable}/bin/tasks-org.AppImage";
+        icon = "${icon}";
+        terminal = false;
+        categories = [ "Office" ];
+      }
+    )
 
     # blanket # App to play background noise like rain and wind.
     # graphite # inkscape alternative, slows the rebuild too much
@@ -168,6 +194,13 @@
           sha256 = "sha256-8BQBAOs9JtAhtoNH2p1c6FNv540+g51qvYP0CydFcXU=";
           bundle = "${inputs.orca-slicer-flatpak}";
         }
+
+        # Better looking alternative to Supersonic, but doesn't have rating support yet.
+        # https://github.com/sonorahq/sonora/pull/1018
+        # {
+        #   flatpakref = "https://sonorahq.github.io/sonora/sonora.flatpakref";
+        #   sha256 = "sha256-nlOzictk6E3Ikt2XVn/twG9JVrFb3Vm5tAyVlHz1CP4=";
+        # }
 
         # "camp.nook.nookdesktop" # App to play background music/noises from Animal Crossing.
       ];
