@@ -23,16 +23,17 @@ check_submodule() {
         printf '[\033[94minfo\033[0m] %s\n' "Submodule '$name' has no uncommitted files."
     fi
 
-    if ! git fetch --quiet; then
-        printf '[\033[93mwarn\033[0m] %s\n' "Could not fetch submodule '$name'; skipping its remote-state check."
-        return 0
-    fi
-
     # https://stackoverflow.com/a/3278427
     if ! upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null); then
         printf '[\033[93mwarn\033[0m] %s\n' "Submodule '$name' has no tracking branch; skipping its remote-state check."
         return 0
     fi
+
+    if ! timeout --kill-after=2s 5s git fetch --quiet --no-recurse-submodules; then
+        printf '[\033[93mwarn\033[0m] %s\n' "Fetch failed or timed out for submodule '$name'; skipping its remote-state check."
+        return 0
+    fi
+
     if ! local_commit=$(git rev-parse @) || ! remote=$(git rev-parse "$upstream") || ! base=$(git merge-base @ "$upstream"); then
         printf '[\033[93mwarn\033[0m] %s\n' "Could not determine the remote state of submodule '$name'."
         return 0
@@ -49,8 +50,10 @@ check_submodule() {
     fi
 }
 export -f check_submodule
-if ! git submodule --quiet foreach "check_submodule \"\$name\""; then
-    printf '[\033[93mwarn\033[0m] %s\n' "Some submodules could not be checked; continuing."
+# shellcheck disable=SC2016
+if ! timeout --kill-after=2s 30s \
+    git submodule --quiet foreach 'check_submodule "$name"'; then
+    printf '[\033[93mwarn\033[0m] %s\n' "Submodule checks failed or exceeded the time budget; continuing."
 fi
 
 # Autoformat the nix files.
@@ -73,11 +76,11 @@ fi
 REBUILD_ARGS=(
     # Explicitly include local submodule changes.
     --flake "git+file://${PWD}?submodules=1#orange"
-    # Only use sudo for rebuild parts that need it.
-    --elevate sudo
     --print-build-logs
     --show-trace
-    --no-update-lock-file
+    --keep-going
+    --diff
+    # --verbose
 )
 
 printf '[\033[94minfo\033[0m] %s\n' "Rebuilding..."
@@ -86,7 +89,7 @@ CURRENT_SYSTEM=$(readlink -f /run/current-system)
 DEFAULT_SYSTEM=$(readlink -f /nix/var/nix/profiles/system)
 REBUILD_STATUS=1
 if [[ "$CURRENT_SYSTEM" == "$DEFAULT_SYSTEM" ]]; then
-    nixos-rebuild switch "${REBUILD_ARGS[@]}"
+    sudo nixos-rebuild switch "${REBUILD_ARGS[@]}"
     REBUILD_STATUS=$?
 else
     FOUND_SPECIALISATION=false
@@ -98,10 +101,10 @@ else
             # Because switching with '--specialisation' will apply the wrong boot options, I have
             # to build twice. Once to activate the specialisation, the other to apply the boot
             # options.
-            nixos-rebuild boot "${REBUILD_ARGS[@]}"
+            sudo nixos-rebuild boot "${REBUILD_ARGS[@]}"
             REBUILD_STATUS=$?
             if [ "$REBUILD_STATUS" -eq 0 ]; then
-                nixos-rebuild test "${REBUILD_ARGS[@]}" --specialisation "$(basename "$SPECIALISATION")"
+                sudo nixos-rebuild test "${REBUILD_ARGS[@]}" --specialisation "$(basename "$SPECIALISATION")"
                 REBUILD_STATUS=$?
             fi
             break

@@ -65,7 +65,7 @@
     };
 
     pi = {
-      url = "github:lukasl-dev/pi.nix";
+      url = "git+https://github.com/earendil-works/pi?ref=stable&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
