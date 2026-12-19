@@ -83,6 +83,10 @@
       flake = false;
     };
 
+    freecad-mcp = {
+      url = "github:neka-nat/freecad-mcp/main";
+      flake = false;
+    };
     freecad-open-theme = {
       url = "github:obelisk79/OpenTheme/main";
       flake = false;

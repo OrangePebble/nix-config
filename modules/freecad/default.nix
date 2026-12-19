@@ -26,6 +26,8 @@
 
       ".config/FreeCAD/Mod/CurvesWB".source = inputs.freecad-curves-wb;
 
+      ".config/FreeCAD/Mod/FreeCADMCP".source = "${inputs.freecad-mcp}/addon/FreeCADMCP";
+
       # CurvesWB requires scipy.
       ".config/FreeCAD/Mod/00-PythonPackages/Init.py".text = ''
         import sys

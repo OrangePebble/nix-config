@@ -243,6 +243,23 @@
         "type": "github"
       }
     },
+    "freecad-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797216945,
+        "narHash": "sha256-RJJInHKSI51FNOGs2eSieiq6eg8vPu4plpSm+ARFcl4=",
+        "owner": "neka-nat",
+        "repo": "freecad-mcp",
+        "rev": "987dfb4b929535db18e69bd5b714b905e94e9af4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "neka-nat",
+        "ref": "main",
+        "repo": "freecad-mcp",
+        "type": "github"
+      }
+    },
     "freecad-open-theme": {
       "flake": false,
       "locked": {
@@ -515,6 +532,7 @@
         "dms-plugin-registry": "dms-plugin-registry",
         "freecad-curves-wb": "freecad-curves-wb",
         "freecad-history-workbench": "freecad-history-workbench",
+        "freecad-mcp": "freecad-mcp",
         "freecad-open-theme": "freecad-open-theme",
         "freecad-tool-seek": "freecad-tool-seek",
         "home-manager": "home-manager",
