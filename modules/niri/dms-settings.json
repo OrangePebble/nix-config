@@ -282,15 +282,30 @@
           "size": 5
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true,
-          "showSwap": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "amdGpuMonitor",
@@ -424,7 +439,7 @@
       "allowWithoutTrigger": false
     }
   },
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -444,6 +459,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -451,10 +467,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -651,18 +669,52 @@
       "row": 0
     },
     {
-      "id": "network",
+      "id": "sysmon",
       "w": 1,
       "h": 2,
       "col": 0,
-      "row": 2
+      "row": 2,
+      "instanceId": "network-1",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
-      "id": "disk",
+      "id": "sysmon",
       "w": 1,
       "h": 1,
       "col": 0,
-      "row": 1
+      "row": 1,
+      "instanceId": "disk-2",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "disk",
+            "vals": [
+              "space"
+            ],
+            "mount": "/",
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "calendar",
@@ -687,5 +739,6 @@
   "firstDayOfWeek": 0,
   "osdPosition": 5,
   "osdMediaPlaybackEnabled": false,
-  "osdAlwaysShowValue": false
+  "osdAlwaysShowValue": false,
+  "motionDuration": 0
 }
