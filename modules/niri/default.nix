@@ -107,7 +107,7 @@
         };
         Service = {
           Type = "simple";
-          ExecStart = "${pkgs.python3}/bin/python ${funcs.mkMutableConfigSymlink ./dynamic-float.py}";
+          ExecStart = "${pkgs.python3}/bin/python ${funcs.relativeToAbsoluteConfigPath ./dynamic-float.py}";
         };
         Install = {
           WantedBy = [ "niri.service" ];

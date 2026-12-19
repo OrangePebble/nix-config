@@ -37,14 +37,14 @@ in
 
       # "reboot" wrapper that allows me to choose a GRUB option before restart.
       # Run "sudo reboot" to not use this.
-      reboot = toString (funcs.mkMutableConfigSymlink ./reboot.sh);
+      reboot = funcs.relativeToAbsoluteConfigPath ./reboot.sh;
 
       # nix-alien commands to run unpatched binaries and find their libraries.
       nixa = "nix-alien-ld --";
       nixafl = "nix-alien-find-libs";
 
       # Runs a script that rebuild switches this config.
-      nixs = toString (funcs.mkMutableConfigSymlink ./nixs.sh);
+      nixs = funcs.relativeToAbsoluteConfigPath ./nixs.sh;
       nixb = "sudo nixos-rebuild build --flake ${configDirectory}";
       nixl = "nixos-rebuild list-generations";
       nixu = "nix flake update --flake ${configDirectory}";
@@ -77,11 +77,11 @@ in
       promptInit = ''
         ZSH_NOTIFY_ICON=${pkgs.foot}/share/icons/hicolor/scalable/apps/foot.svg
         FREEDESKTOP_SOUNDS_DIR=${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop
-        source "${funcs.mkMutableConfigSymlink ./prompt.zsh}"
+        source "${funcs.relativeToAbsoluteConfigPath ./prompt.zsh}"
       '';
       interactiveShellInit = ''
         ZSH_VI_MODE_PLUGIN_FILE="${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
-        source "${funcs.mkMutableConfigSymlink ./.zshrc}"
+        source "${funcs.relativeToAbsoluteConfigPath ./.zshrc}"
       '';
     };
     bash.enable = true;

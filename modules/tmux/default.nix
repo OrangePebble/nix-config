@@ -12,7 +12,7 @@
   hm = {
     home.file = {
       ".config/tmux/tmux.conf".source = funcs.mkMutableConfigSymlink ./tmux.conf;
-      ".config/tmux/plugins/tpm".source = funcs.mkOutOfStoreSymlink inputs.tmux-tpm;
+      ".config/tmux/plugins/tpm".source = inputs.tmux-tpm;
       ".config/tmux/plugins/tmux-which-key/config.yaml".source =
         funcs.mkMutableConfigSymlink ./which-key.yaml;
       ".config/tmux/scripts".source = funcs.mkMutableConfigSymlink ./scripts;
