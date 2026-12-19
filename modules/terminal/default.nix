@@ -39,7 +39,8 @@ in
       # Run "sudo reboot" to not use this.
       reboot = funcs.relativeToAbsoluteConfigPath ./scripts/reboot.sh;
 
-      # Push a branch one commit at a time, for situations like my CAD repos.
+      # Push a branch one commit at a time, for situations where all the local commits are over 100 MBs
+      #  (over the free Cloudflare limit) so I have to push each individually, like in my CAD repos.
       git-push-by-commit = funcs.relativeToAbsoluteConfigPath ./scripts/git-push-by-commit.sh;
 
       # nix-alien commands to run unpatched binaries and find their libraries.
