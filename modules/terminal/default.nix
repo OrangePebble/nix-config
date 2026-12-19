@@ -37,14 +37,18 @@ in
 
       # "reboot" wrapper that allows me to choose a GRUB option before restart.
       # Run "sudo reboot" to not use this.
-      reboot = funcs.relativeToAbsoluteConfigPath ./reboot.sh;
+      reboot = funcs.relativeToAbsoluteConfigPath ./scripts/reboot.sh;
+
+      # Push a branch one commit at a time, for situations like my CAD repos.
+      git-push-by-commit = funcs.relativeToAbsoluteConfigPath ./scripts/git-push-by-commit.sh;
 
       # nix-alien commands to run unpatched binaries and find their libraries.
       nixa = "nix-alien-ld --";
       nixafl = "nix-alien-find-libs";
 
       # Runs a script that rebuild switches this config.
-      nixs = funcs.relativeToAbsoluteConfigPath ./nixs.sh;
+      nixs = funcs.relativeToAbsoluteConfigPath ./scripts/nixs.sh;
+
       nixb = "sudo nixos-rebuild build --flake ${configDirectory}";
       nixl = "nixos-rebuild list-generations";
       nixu = "nix flake update --flake ${configDirectory}";
@@ -77,11 +81,11 @@ in
       promptInit = ''
         ZSH_NOTIFY_ICON=${pkgs.foot}/share/icons/hicolor/scalable/apps/foot.svg
         FREEDESKTOP_SOUNDS_DIR=${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop
-        source "${funcs.relativeToAbsoluteConfigPath ./prompt.zsh}"
+        source "${funcs.relativeToAbsoluteConfigPath ./scripts/prompt.zsh}"
       '';
       interactiveShellInit = ''
         ZSH_VI_MODE_PLUGIN_FILE="${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
-        source "${funcs.relativeToAbsoluteConfigPath ./.zshrc}"
+        source "${funcs.relativeToAbsoluteConfigPath ./scripts/.zshrc}"
       '';
     };
     bash.enable = true;
