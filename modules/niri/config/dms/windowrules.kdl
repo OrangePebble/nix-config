@@ -46,7 +46,7 @@ window-rule {
 
 // @id=wr_1791478391017524901 @name=org.freecad.FreeCAD
 window-rule {
-    match app-id="^org.freecad.FreeCAD$" title="^Addon Manager"
+    match app-id="^(org\\.freecad\\.FreeCAD|FreeCAD)$" title="^Addon Manager"
     open-floating true
 }
 

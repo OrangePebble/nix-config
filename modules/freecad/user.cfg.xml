@@ -7,7 +7,7 @@
       </FCParamGroup>
       <FCParamGroup Name="Preferences">
         <FCParamGroup Name="General">
-          <FCText Name="FileOpenSavePath">/home/pebble/home/projects/cad-headamame-headband</FCText>
+          <FCText Name="FileOpenSavePath">/home/pebble/home/projects/cad-petrapath-keyboard</FCText>
           <FCParamGroup Name="HiddenPreferencePacks"/>
           <FCText Name="AutoloadModule">PartDesignWorkbench</FCText>
           <FCBool Name="SubstituteDecimalSeparator" Value="0"/>
@@ -19,7 +19,7 @@
           <FCInt Name="ToolbarIconSize" Value="24"/>
           <FCBool Name="ShowTaskWatcher" Value="1"/>
           <FCText Name="BackgroundAutoloadModules">SketcherWorkbench,PartDesignWorkbench,PartWorkbench</FCText>
-          <FCText Name="LastModule">HistoryWorkbench</FCText>
+          <FCText Name="LastModule">FreeCADMCPAddonWorkbench</FCText>
           <FCBool Name="LockToolBars" Value="1"/>
           <FCText Name="FileExportFilter">3D Manufacturing Format</FCText>
           <FCBool Name="RecentIncludesExported" Value="0"/>
@@ -692,9 +692,9 @@
           <FCText Name="Theme">OpenDark</FCText>
           <FCBool Name="Maximized" Value="0"/>
           <FCBool Name="StatusBar" Value="1"/>
-          <FCText Name="MainWindowState">AAAA/wAAAAD9AAAAAwAAAAAAAAEEAAAE4PwCAAAAAvsAAAAcAFMAZQBsAGUAYwB0AGkAbwBuACAAdgBpAGUAdwAAAAAA/////wAAAJkA////+wAAAAoATQBvAGQAZQBsAQAAAGsAAATgAAAAAAAAAAAAAAABAAAA1AAABOr8AgAAAAH7AAAACgBUAGEAcwBrAHMDAAAJHAAAAGMAAADWAAAE6gAAAAMAAAnwAAAA0fwBAAAAAfwAAAAAAAAJ8AAAAAAA////+v////8BAAAAAvsAAAAWAFIAZQBwAG8AcgB0ACAAdgBpAGUAdwAAAAAA/////wAAAFYA////+wAAABwAUAB5AHQAaABvAG4AIABjAG8AbgBzAG8AbABlAAAAAAD/////AAAAVgD///8AAAnwAAAE4AAAAAQAAAAEAAAACAAAAAj8AAAAAgAAAAIAAAAFAAAAEgBTAHQAcgB1AGMAdAB1AHIAZQEAAAAA/////wAAAAAAAAAAAAAAEgBXAG8AcgBrAGIAZQBuAGMAaAEAAAC7/////wAAAAAAAAAAAAAACABIAGUAbABwAQAAAsT/////AAAAAAAAAAAAAAAOAEMAdQBzAHQAbwBtADEBAAAC6/////8AAAAAAAAAAAAAAAgARQBkAGkAdAEAAANa/////wAAAAAAAAAAAAAAAgAAABMAAAAIAEYAaQBsAGUAAAAAAP////8AAAAAAAAAAAAAABIAQwBsAGkAcABiAG8AYQByAGQAAAAAAP////8AAAAAAAAAAAAAAAoATQBhAGMAcgBvAAAAAAD/////AAAAAAAAAAAAAAAIAFYAaQBlAHcAAAAAAP////8AAAAAAAAAAAAAACAASQBuAGQAaQB2AGkAZAB1AGEAbAAgAFYAaQBlAHcAcwAAAAAA/////wAAAAAAAAAAAAAANgBQAGEAcgB0ACAARABlAHMAaQBnAG4AIABIAGUAbABwAGUAcgAgAEYAZQBhAHQAdQByAGUAcwEAAAAA/////wAAAAAAAAAAAAAAOgBQAGEAcgB0ACAARABlAHMAaQBnAG4AIABNAG8AZABlAGwAaQBuAGcAIABGAGUAYQB0AHUAcgBlAHMBAAAA3f////8AAAAAAAAAAAAAADoAUABhAHIAdAAgAEQAZQBzAGkAZwBuACAARAByAGUAcwBzAC0AVQBwACAARgBlAGEAdAB1AHIAZQBzAQAAAvD/////AAAAAAAAAAAAAABGAFAAYQByAHQAIABEAGUAcwBpAGcAbgAgAFQAcgBhAG4AcwBmAG8AcgBtAGEAdABpAG8AbgAgAEYAZQBhAHQAdQByAGUAcwEAAAOn/////wAAAAAAAAAAAAAAEABTAGsAZQB0AGMAaABlAHIAAAAEpv////8AAAAAAAAAAAAAABIARQBkAGkAdAAgAE0AbwBkAGUAAAAAAP////8AAAAAAAAAAAAAABQARwBlAG8AbQBlAHQAcgBpAGUAcwAAAAAA/////wAAAAAAAAAAAAAAFgBDAG8AbgBzAHQAcgBhAGkAbgB0AHMAAAAAAP////8AAAAAAAAAAAAAABwAUwBrAGUAdABjAGgAZQByACAAVABvAG8AbABzAAAAAAD/////AAAAAAAAAAAAAAAcAEIALQBTAHAAbABpAG4AZQAgAFQAbwBvAGwAcwAAAAAA/////wAAAAAAAAAAAAAAHABWAGkAcwB1AGEAbAAgAEgAZQBsAHAAZQByAHMAAAAAAP////8AAAAAAAAAAAAAAAwAUwBvAGwAaQBkAHMAAAAEpv////8AAAAAAAAAAAAAABQAUABhAHIAdAAgAFQAbwBvAGwAcwAAAAXJ/////wAAAAAAAAAAAAAAGgBCAG8AbwBsAGUAYQBuACAAVABvAG8AbABzAAAACDL/////AAAAAAAAAAA=</FCText>
+          <FCText Name="MainWindowState">AAAA/wAAAAD9AAAAAwAAAAAAAAEEAAAE4vwCAAAAAvsAAAAcAFMAZQBsAGUAYwB0AGkAbwBuACAAdgBpAGUAdwAAAAAA/////wAAAJgA////+wAAAAoATQBvAGQAZQBsAQAAAGkAAATiAAAAAAAAAAAAAAABAAAA1AAABOr8AgAAAAH7AAAACgBUAGEAcwBrAHMDAAAJHAAAAGMAAADWAAAE6gAAAAMAAAnwAAAA0fwBAAAAAfwAAAAAAAAJ8AAAAAAA////+v////8BAAAAAvsAAAAWAFIAZQBwAG8AcgB0ACAAdgBpAGUAdwAAAAAA/////wAAAFYA////+wAAABwAUAB5AHQAaABvAG4AIABjAG8AbgBzAG8AbABlAAAAAAD/////AAAAVgD///8AAAnwAAAE4gAAAAQAAAAEAAAACAAAAAj8AAAAAgAAAAIAAAAFAAAAEgBTAHQAcgB1AGMAdAB1AHIAZQEAAAAA/////wAAAAAAAAAAAAAAEgBXAG8AcgBrAGIAZQBuAGMAaAEAAAC7/////wAAAAAAAAAAAAAACABIAGUAbABwAQAAArL/////AAAAAAAAAAAAAAAOAEMAdQBzAHQAbwBtADEBAAAC2f////8AAAAAAAAAAAAAAAgARQBkAGkAdAEAAANI/////wAAAAAAAAAAAAAAAgAAABMAAAA2AFAAYQByAHQAIABEAGUAcwBpAGcAbgAgAEgAZQBsAHAAZQByACAARgBlAGEAdAB1AHIAZQBzAQAAAAD/////AAAAAAAAAAAAAAA6AFAAYQByAHQAIABEAGUAcwBpAGcAbgAgAE0AbwBkAGUAbABpAG4AZwAgAEYAZQBhAHQAdQByAGUAcwEAAADd/////wAAAAAAAAAAAAAAOgBQAGEAcgB0ACAARABlAHMAaQBnAG4AIABEAHIAZQBzAHMALQBVAHAAIABGAGUAYQB0AHUAcgBlAHMBAAAC8P////8AAAAAAAAAAAAAAEYAUABhAHIAdAAgAEQAZQBzAGkAZwBuACAAVAByAGEAbgBzAGYAbwByAG0AYQB0AGkAbwBuACAARgBlAGEAdAB1AHIAZQBzAQAAA6f/////AAAAAAAAAAAAAAAIAEYAaQBsAGUAAAAAAP////8AAAAAAAAAAAAAABIAQwBsAGkAcABiAG8AYQByAGQAAAAAAP////8AAAAAAAAAAAAAAAoATQBhAGMAcgBvAAAAAAD/////AAAAAAAAAAAAAAAIAFYAaQBlAHcAAAAAAP////8AAAAAAAAAAAAAACAASQBuAGQAaQB2AGkAZAB1AGEAbAAgAFYAaQBlAHcAcwAAAAAA/////wAAAAAAAAAAAAAAEABTAGsAZQB0AGMAaABlAHIAAAAEpv////8AAAAAAAAAAAAAABIARQBkAGkAdAAgAE0AbwBkAGUAAAAAAP////8AAAAAAAAAAAAAABQARwBlAG8AbQBlAHQAcgBpAGUAcwAAAAAA/////wAAAAAAAAAAAAAAFgBDAG8AbgBzAHQAcgBhAGkAbgB0AHMAAAAAAP////8AAAAAAAAAAAAAABwAUwBrAGUAdABjAGgAZQByACAAVABvAG8AbABzAAAAAAD/////AAAAAAAAAAAAAAAcAEIALQBTAHAAbABpAG4AZQAgAFQAbwBvAGwAcwAAAAAA/////wAAAAAAAAAAAAAAHABWAGkAcwB1AGEAbAAgAEgAZQBsAHAAZQByAHMAAAAAAP////8AAAAAAAAAAAAAAAwAUwBvAGwAaQBkAHMAAAAEpv////8AAAAAAAAAAAAAABQAUABhAHIAdAAgAFQAbwBvAGwAcwAAAAXJ/////wAAAAAAAAAAAAAAGgBCAG8AbwBsAGUAYQBuACAAVABvAG8AbABzAAAACDL/////AAAAAAAAAAA=</FCText>
           <FCText Name="Geometry">0 0 2544 1388</FCText>
-          <FCBool Name="WindowStateRestored" Value="0"/>
+          <FCBool Name="WindowStateRestored" Value="1"/>
           <FCBool Name="TiledBackground" Value="0"/>
         </FCParamGroup>
         <FCParamGroup Name="Themes">
@@ -803,7 +803,7 @@
           <FCText Name="PathToPythonExecutable"/>
         </FCParamGroup>
         <FCParamGroup Name="TreeView">
-          <FCInt Name="ColumnSize1" Value="365"/>
+          <FCInt Name="ColumnSize1" Value="242"/>
           <FCInt Name="ColumnSize2" Value="0"/>
           <FCInt Name="ColumnSize3" Value="0"/>
           <FCInt Name="ItemBackgroundPadding" Value="11"/>
@@ -831,13 +831,14 @@
         </FCParamGroup>
         <FCParamGroup Name="Workbenches">
           <FCText Name="Ordered">SketcherWorkbench,PartDesignWorkbench,PartWorkbench,SurfaceWorkbench</FCText>
-          <FCText Name="Disabled">AssemblyWorkbench,BIMWorkbench,CAMWorkbench,CurvesWorkbench,DraftWorkbench,FemWorkbench,HistoryWorkbench,InspectionWorkbench,MaterialWorkbench,MeshWorkbench,OpenSCADWorkbench,PointsWorkbench,ReverseEngineeringWorkbench,RobotWorkbench,SpreadsheetWorkbench,TechDrawWorkbench,TestWorkbench,NoneWorkbench</FCText>
+          <FCText Name="Disabled">AssemblyWorkbench,BIMWorkbench,CAMWorkbench,CurvesWorkbench,DraftWorkbench,FemWorkbench,FreeCADMCPAddonWorkbench,HistoryWorkbench,InspectionWorkbench,MaterialWorkbench,MeshWorkbench,OpenSCADWorkbench,PointsWorkbench,ReverseEngineeringWorkbench,RobotWorkbench,SpreadsheetWorkbench,TechDrawWorkbench,TestWorkbench,NoneWorkbench</FCText>
           <FCInt Name="WorkbenchSelectorType" Value="1"/>
         </FCParamGroup>
         <FCParamGroup Name="Commands"/>
         <FCParamGroup Name="RecentFiles">
-          <FCText Name="MRU0">/home/pebble/home/projects/cad-oculus-rift-spacer/oculus-rift-spacer.FCStd</FCText>
-          <FCText Name="MRU1">/home/pebble/home/projects/cad-headamame-headband/headamame-headband.FCStd</FCText>
+          <FCText Name="MRU0">/home/pebble/home/projects/cad-petrapath-keyboard/petrapath.FCStd</FCText>
+          <FCText Name="MRU1">/home/pebble/home/projects/cad-oculus-rift-spacer/oculus-rift-spacer.FCStd</FCText>
+          <FCText Name="MRU2">/home/pebble/home/projects/cad-headamame-headband/headamame-headband.FCStd</FCText>
           <FCInt Name="RecentFiles" Value="4"/>
         </FCParamGroup>
         <FCParamGroup Name="RecentMacros">
@@ -910,20 +911,20 @@
             <FCText Name="Widgets">Model,</FCText>
             <FCText Name="Sizes">30</FCText>
             <FCInt Name="Width" Value="383"/>
-            <FCInt Name="Height" Value="1210"/>
+            <FCInt Name="Height" Value="1212"/>
             <FCBool Name="Transparent" Value="1"/>
           </FCParamGroup>
           <FCParamGroup Name="OverlayRight">
             <FCText Name="Widgets">Tasks,</FCText>
             <FCText Name="Sizes">30</FCText>
             <FCInt Name="Width" Value="407"/>
-            <FCInt Name="Height" Value="1068"/>
+            <FCInt Name="Height" Value="1070"/>
             <FCBool Name="Transparent" Value="1"/>
           </FCParamGroup>
           <FCParamGroup Name="OverlayTop">
             <FCText Name="Widgets"></FCText>
             <FCText Name="Sizes"></FCText>
-            <FCInt Name="Width" Value="1754"/>
+            <FCInt Name="Width" Value="2544"/>
             <FCInt Name="Height" Value="381"/>
           </FCParamGroup>
           <FCParamGroup Name="OverlayBottom">
@@ -972,6 +973,8 @@
           <FCBool Name="Curves" Value="1"/>
           <FCBool Name="Surfaces" Value="1"/>
           <FCBool Name="Misc." Value="1"/>
+          <FCBool Name="FreeCAD MCP" Value="1"/>
+          <FCBool Name="Spatial Comments" Value="1"/>
         </FCParamGroup>
       </FCParamGroup>
       <FCParamGroup Name="Workbench">
@@ -1076,13 +1079,9 @@
           <FCParamGroup Name="HistoryWorkbench"/>
           <FCParamGroup Name="XRWorkbench"/>
           <FCParamGroup Name="CurvesWorkbench"/>
+          <FCParamGroup Name="FreeCADMCPAddonWorkbench"/>
         </FCParamGroup>
-        <FCParamGroup Name="System">
-          <FCParamGroup Name="SketcherWorkbench"/>
-          <FCParamGroup Name="SurfaceWorkbench"/>
-          <FCParamGroup Name="HistoryWorkbench"/>
-          <FCParamGroup Name="CurvesWorkbench"/>
-        </FCParamGroup>
+        <FCParamGroup Name="System"/>
       </FCParamGroup>
       <FCParamGroup Name="NavigationIndicator">
         <FCBool Name="Compact" Value="0"/>

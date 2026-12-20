@@ -6,11 +6,12 @@
   ...
 }:
 let
-  addonDir = "FreeCAD/v${lib.versions.major pkgs.freecad.version}-${lib.versions.minor pkgs.freecad.version}/Mod";
+  freecad = pkgs.callPackage ./package.nix { };
+  addonDir = "FreeCAD/v${lib.versions.major freecad.version}-${lib.versions.minor freecad.version}/Mod";
 in
 {
   hm = {
-    home.packages = [ pkgs.freecad ];
+    home.packages = [ freecad ];
 
     home.file.".config/FreeCAD/user.cfg".source = funcs.mkMutableConfigSymlink ./user.cfg.xml;
 

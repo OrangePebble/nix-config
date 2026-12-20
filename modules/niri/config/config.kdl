@@ -134,27 +134,27 @@ window-rule {
     match app-id="zoom"
     match app-id="udiskie"
     match app-id="^com.github.wwmm.easyeffects$"
-    match app-id="^org.freecad.FreeCAD$" title="^Addon Manager$"
+    match app-id="^(org\\.freecad\\.FreeCAD|FreeCAD)$" title="^Addon Manager$"
     match title="^Save screenshot$"
     // Syncthing popup
     match app-id="^chrome-127.0.0.1__-Default$"
     match title="^Settings - Syncthing Tray$"
     // dms windows.
     match app-id="org.quickshell$"
-    match app-id="^org.freecad.FreeCAD$" title="^FreeCAD$"
+    match app-id="^(org\\.freecad\\.FreeCAD|FreeCAD)$" title="^FreeCAD$"
     open-floating true
     tiled-state false
 }
 // Remove focus ring.
 window-rule {
-    match app-id="^org.freecad.FreeCAD$" title="^FreeCAD$"
+    match app-id="^(org\\.freecad\\.FreeCAD|FreeCAD)$" title="^FreeCAD$"
     focus-ring {
         off
     }
 }
 // Don't automatically focus.
 window-rule {
-    match app-id="^org.freecad.FreeCAD$" title="^FreeCAD$"
+    match app-id="^(org\\.freecad\\.FreeCAD|FreeCAD)$" title="^FreeCAD$"
     match app-id="^org\\.kde\\.dolphin$" title="^Copying"
     match app-id="^org\\.kde\\.dolphin$" title="^Moving"
     match app-id="^org\\.kde\\.dolphin$" title="^Progress Dialog"
@@ -165,7 +165,7 @@ window-rule {
 window-rule {
     match app-id="^eu.betterbird.Betterbird$"
     match app-id="^zen-beta$"
-    match app-id="^org.freecad.FreeCAD$"
+    match app-id="^(org\\.freecad\\.FreeCAD|FreeCAD)$"
     match app-id="^OrcaSlicer$"
     open-maximized true
 }
