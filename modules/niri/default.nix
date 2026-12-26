@@ -20,6 +20,8 @@
       inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default
       xwayland-satellite
       kdePackages.dolphin
+      kdePackages.kio-extras # MTP phones browsing in Dolphin.
+      kdePackages.kamera # PTP camera/photo browsing in Dolphin.
       kdePackages.kde-cli-tools # Contains tool used by dolphin to edit default file apps
       kdePackages.ark
       nomacs # Image viewer
@@ -42,6 +44,11 @@
     services = {
       # Backend of udiskie which manages removable media.
       udisks2.enable = true;
+      # Identify MTP phones and PTP cameras for access via USB.
+      udev.packages = [
+        pkgs.libmtp.out
+        pkgs.libgphoto2.out
+      ];
     };
     environment.sessionVariables = {
       GTK_USE_PORTAL = "1";
